@@ -1,0 +1,14 @@
+if SHIELD_OVAL_LEFT || SHIELD_OVAL_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "Oval"
+
+config ZMK_SPLIT
+    default y
+
+if SHIELD_OVAL_LEFT
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+endif
+
+endif

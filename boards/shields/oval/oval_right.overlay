@@ -1,0 +1,45 @@
+#include "oval.dtsi"
+
+/*
+ * Right half pin mapping (Pro Micro notation → nice!nano v2 GPIO):
+ *
+ * Rows (output):
+ *   pro_micro 21 = P20 = gpio1 1   (top row)
+ *   pro_micro 19 = P19 = gpio0 31  (home row)
+ *   pro_micro 18 = P18 = gpio0 29  (bottom row)
+ *   pro_micro 10 = P10 = gpio0 9   (thumb row)
+ *
+ * Cols (input, pull-down):
+ *   pro_micro  5 = P5  = gpio0 24  (pinky)
+ *   pro_micro  6 = P6  = gpio1 0   (ring)
+ *   pro_micro  7 = P7  = gpio0 11  (middle)
+ *   pro_micro  8 = P8  = gpio1 4   (index + mod)
+ *   pro_micro  9 = P9  = gpio1 6   (inner + ctrl)
+ *   pro_micro  4 = P4  = gpio0 22  (del)
+ *   pro_micro  0 = P0  = gpio0 8   (enter — rewired, if applicable)
+ */
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+    };
+};
+
+&kscan0 {
+    row-gpios
+        = <&pro_micro 21 GPIO_ACTIVE_HIGH>   /* row0 top    P20 */
+        , <&pro_micro 19 GPIO_ACTIVE_HIGH>   /* row1 home   P19 */
+        , <&pro_micro 18 GPIO_ACTIVE_HIGH>   /* row2 bottom P18 */
+        , <&pro_micro 10 GPIO_ACTIVE_HIGH>   /* row3 thumb  P10 */
+        ;
+
+    col-gpios
+        = <&pro_micro  5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* col0 pinky      P5  */
+        , <&pro_micro  6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* col1 ring       P6  */
+        , <&pro_micro  7 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* col2 middle     P7  */
+        , <&pro_micro  8 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* col3 index+mod  P8  */
+        , <&pro_micro  9 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* col4 inner+ctrl P9  */
+        , <&pro_micro  4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* col5 del        P4  */
+        , <&pro_micro  0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* col6 enter      P0  */
+        ;
+};

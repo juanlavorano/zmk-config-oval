@@ -1,0 +1,37 @@
+/*
+ * oval.keymap — TEST VERSION
+ * Todas las teclas mapeadas a caracteres únicos para verificar la matriz.
+ *
+ * Layout esperado (izquierda):
+ * row0: col0  col1  col2  col3  col4
+ * row1: col0  col1  col2  col3  col4
+ * row2: col0  col1  col2  col3  col4
+ * row3:             col3  col4  col5  col6
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+/* row0 */ &kp Q   &kp W   &kp E   &kp R   &kp T        &kp Y   &kp U   &kp I   &kp O   &kp P
+/* row1 */ &kp A   &kp S   &kp D   &kp F   &kp G        &kp H   &kp J   &kp K   &kp L   &kp SEMI
+/* row2 */ &kp Z   &kp X   &kp C   &kp V   &kp B        &kp N   &kp M   &kp COMMA &kp DOT &kp FSLH
+/* row3 */                 &mo 1   &kp TAB &kp SPACE &kp BSPC   &kp RET &kp DEL &mo 1   &kp RGUI
+            >;
+        };
+
+        nav_layer {
+            bindings = <
+/* row0 */ &kp N1   &kp N2   &kp N3   &kp N4   &kp N5       &kp N6   &kp N7   &kp N8   &kp N9   &kp N0
+/* row1 */ &kp LGUI &kp LALT &kp LCTRL &kp LSHFT &none      &kp LEFT &kp DOWN &kp UP   &kp RIGHT &none
+/* row2 */ &none    &none    &none    &none    &none        &none    &none    &none    &none    &none
+/* row3 */                   &trans   &trans   &trans &trans  &trans   &trans   &trans   &trans
+            >;
+        };
+    };
+};

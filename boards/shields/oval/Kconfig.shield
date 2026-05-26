@@ -1,0 +1,7 @@
+# No whitespace after the comma or in your part name!
+config SHIELD_OVAL_LEFT
+    def_bool $(shields_list_contains,oval_left)
+
+# No whitespace after the comma or in your part name!
+config SHIELD_OVAL_RIGHT
+    def_bool $(shields_list_contains,oval_right)
