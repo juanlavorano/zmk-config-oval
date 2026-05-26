@@ -6,9 +6,9 @@
  *
  * Rows (output):
  *   pro_micro 21 = P20 = gpio1 1   (top row)
- *   pro_micro 22 = P4  = gpio0 22  (home row)
- *   pro_micro 23 = P5  = gpio0 24  (bottom row)
- *   pro_micro 24 = P9  = gpio1 6   (thumb row)
+ *   pro_micro  4 = P4  = gpio0 22  (home row)
+ *   pro_micro  5 = P5  = gpio0 24  (bottom row)
+ *   pro_micro  9 = P9  = gpio1 6   (thumb row)
  *
  * Cols (input, pull-down):
  *   pro_micro 18 = P18 = gpio0 29  (pinky)
@@ -30,9 +30,9 @@
 &kscan0 {
     row-gpios
         = <&pro_micro 21 GPIO_ACTIVE_HIGH>   /* row0 top    P20 */
-        , <&pro_micro 22 GPIO_ACTIVE_HIGH>   /* row1 home   P4  */
-        , <&pro_micro 23 GPIO_ACTIVE_HIGH>   /* row2 bottom P5  */
-        , <&pro_micro 24 GPIO_ACTIVE_HIGH>   /* row3 thumb  P9  */
+        , <&pro_micro  4 GPIO_ACTIVE_HIGH>   /* row1 home   P4  */
+        , <&pro_micro  5 GPIO_ACTIVE_HIGH>   /* row2 bottom P5  */
+        , <&pro_micro  9 GPIO_ACTIVE_HIGH>   /* row3 thumb  P9  */
         ;
 
     col-gpios
